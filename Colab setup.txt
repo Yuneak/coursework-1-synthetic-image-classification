@@ -1,0 +1,24 @@
+Coursework 1 | Google Colab
+
+1. Open the current coursework_1.ipynb in Colab and connect a runtime.
+   Upload the Coursework 1 Eze_Richard.zip to /content in the Files panel.
+2. In a temporary setup cell, unpack the archive and set the runtime
+   working directory to the extracted files:
+
+       from pathlib import Path
+       from zipfile import ZipFile
+       import os
+
+       project = Path("/content/coursework_1")
+       with ZipFile("/content/Eze_Richard.zip") as archive:
+           archive.extractall(project)
+       os.chdir(project)
+
+3. Run Sections 0 to 18, then run the desired evaluation as described in
+   Read Me.txt. A complete reproduction continues through Section 26.
+   Section 26 downloads and prepares Kaggle PetImages on a fresh runtime.
+4. Save a copy of the executed notebook with its outputs before disconnecting.
+
+Section 0 reports the available TensorFlow devices and dependency versions.
+The archived coursework_1_colab.ipynb records the original Colab baseline
+run. New timing measurements depend on the runtime and device available.

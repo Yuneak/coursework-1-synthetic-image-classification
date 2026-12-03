@@ -1,0 +1,77 @@
+Coursework 1 | Synthetic-to-real cat and dog classification
+
+Package contents
+
+coursework_1.ipynb is the executable notebook. Its numbered sections match
+the report. coursework_1_colab.ipynb is the historical Colab baseline run
+with saved outputs for the environment comparison.
+
+make_synthetic_split.py scans the two synthetic image folders and refreshes
+synthetic-split.json. The manifest records the seed and per-image split.
+The cat-photos-* and dog-photos-* folders contain the 200 generated inputs.
+
+real-photo-test/ contains the original 100-photo evaluation set, reserve
+records and files, and the frozen manifest and fingerprint.
+real-photo-resolution-followup/ contains the independent 24-photo holdout
+and its frozen manifest and fingerprint. The manifests record photo credits,
+licences and sources for both Commons collections.
+
+requirements.txt records the dependencies tested on local Ubuntu.
+Colab setup.txt describes execution on Google Colab.
+The separately retained Coursework 1 project log.txt records data
+decisions, prior runs and results. The executable archive contains the
+notebooks and required local inputs listed above.
+
+Local Ubuntu or WSL 2
+
+Extract Eze_Richard.zip and open a terminal in the extracted directory.
+Create the Python 3.12 environment if it does not already exist:
+
+    python3 -m venv ~/.venvs/salford-dl-coursework-1
+    source ~/.venvs/salford-dl-coursework-1/bin/activate
+    python -m pip install -r requirements.txt
+    python -m pip check
+    python -m ipykernel install --user --name salford-dl-coursework-1 --display-name "Salford Coursework 1 (Ubuntu)"
+
+Start JupyterLab with python -m jupyterlab --no-browser, or open the
+extracted directory over WSL in VS Code. Open coursework_1.ipynb and
+select Salford Coursework 1 (Ubuntu). The kernel working directory must
+contain the notebook, the split helper and the data directories.
+
+Execution order
+
+A full reproduction starts in a fresh kernel and runs Sections 0 to 26
+in order. Sections 0 to 18 prepare the split, train both baselines and
+define the shared inference function. Section 1 should report 80 train
+and 20 validation images per class. Changing the synthetic inventory
+can change assignments, so retain the supplied data to reproduce the report.
+
+After Section 18, select any evaluation:
+  Sections 19 to 23  Original 100-photo Commons benchmark
+  Sections 24 to 25  Matched-resolution training and 24-photo holdout
+  Section 26         Full Kaggle benchmark with the two original baselines
+
+Section 25 reads the original test manifest to check for overlap.
+Section 26 requires internet access on the first run unless
+kaggle-cats-dogs.zip is already beside the notebook. The Kaggle archive is
+about 826 MB, and the prepared files take additional disk space. The
+notebook caches the archive and prepares real-photo-kaggle-full/ locally.
+The original download contained 25,000 JPEG candidates and the recorded run
+used 24,769 readable files. Subsequent runs verify the prepared files and
+reuse them. Inference on this set can take several minutes or longer on CPU.
+The first model build also needs internet access if the ImageNet weights
+are absent from the Keras cache.
+
+Google Colab
+
+Follow Colab setup.txt. The historical Colab notebook preserves the original
+measured environment, timings and baseline results. A new Colab runtime may
+use different packages and devices, so record the Section 0 output when
+comparing runs. The additional follow-ups were verified locally.
+
+Expected correct totals
+
+Original Commons (100): MobileNetV2 75, InceptionV3 79.
+Resolution holdout (24): MobileNetV2 224 21, InceptionV3 299 21,
+InceptionV3 224 20.
+Full Kaggle (24,769): MobileNetV2 23,703, InceptionV3 23,107.
